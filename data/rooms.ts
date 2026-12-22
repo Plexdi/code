@@ -1,5 +1,5 @@
 // "maintenance" rooms can't be booked at all. Whether a room is free at a
-// given date and time comes from the bookings in bookings.json.
+// given date and time comes from the bookings (see lib/booking-store.ts).
 export type RoomStatus = "available" | "maintenance";
 
 export type Room = {

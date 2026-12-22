@@ -6,7 +6,8 @@
     "email": "sample.student@university.ac.uk",
     "date": "2027-01-11",
     "start": "10:00",
-    "end": "12:00"
+    "end": "12:00",
+    "groupSize": 4
   },
   {
     "id": "sample-2",
@@ -15,6 +16,7 @@
     "email": "sample.lecturer@university.ac.uk",
     "date": "2027-01-11",
     "start": "14:00",
-    "end": "16:00"
+    "end": "16:00",
+    "groupSize": 25
   }
 ]

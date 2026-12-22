@@ -1,26 +1,21 @@
-import Link from "next/link";
-import { getBookings } from "@/data/bookings";
-import { rooms } from "@/data/rooms";
+"use client";
 
-// "2027-01-11" -> "Mon, 11 Jan 2027"
-export function formatDate(date: string) {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
+import Link from "next/link";
+import { rooms } from "@/data/rooms";
+import { useBookings } from "@/lib/booking-store";
+import { formatDate } from "@/lib/format";
 
 type BookingListProps = {
   // Show a "Manage" link on each booking.
   showManageLinks?: boolean;
 };
 
-export async function BookingList({ showManageLinks }: BookingListProps) {
-  const bookings = await getBookings();
+export function BookingList({ showManageLinks }: BookingListProps) {
+  const bookings = useBookings();
 
+  if (bookings === null) {
+    return <p>Loading bookings…</p>;
+  }
   if (bookings.length === 0) {
     return <p>No bookings yet.</p>;
   }
@@ -44,7 +39,10 @@ export async function BookingList({ showManageLinks }: BookingListProps) {
             <p className="mt-1">
               {formatDate(booking.date)}, {booking.start}–{booking.end}
             </p>
-            <p className="text-sm">Booked by {booking.name}</p>
+            <p className="text-sm">
+              Booked by {booking.name} for {booking.groupSize}{" "}
+              {booking.groupSize === 1 ? "person" : "people"}
+            </p>
             {showManageLinks && (
               <Link
                 href={`/manage-booking/${booking.id}`}
